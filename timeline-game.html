@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sắp Xếp Timeline | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .game-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .game-header h1 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 15px;
+    }
+
+    .game-header p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .game-board {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .timeline-list {
+      margin: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .timeline-item {
+      padding: 20px;
+      background: #f8f7f3;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: grab;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 500;
+      user-select: none;
+      position: relative;
+    }
+
+    .timeline-item:active {
+      cursor: grabbing;
+    }
+
+    .timeline-item:hover {
+      border-color: #c9a961;
+      background: #f0ebe3;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(201, 169, 97, 0.2);
+    }
+
+    .timeline-item.dragging {
+      opacity: 0.6;
+      border-color: #c9a961;
+      background: #c9a961;
+      color: white;
+    }
+
+    .timeline-item.correct {
+      border-color: #28a745;
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .timeline-item.incorrect {
+      border-color: #dc3545;
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .controls {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .difficulty-btn {
+      padding: 10px 20px;
+      border: 2px solid #c9a961;
+      background: white;
+      color: #c9a961;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .difficulty-btn.active {
+      background: #c9a961;
+      color: white;
+    }
+
+    .difficulty-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+    }
+
+    .instruction {
+      background: linear-gradient(135deg, #f0f5ff 0%, #e8f0ff 100%);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      font-size: 15px;
+      line-height: 1.7;
+      border-left: 4px solid #4a90e2;
+    }
+
+    .game-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .game-buttons button {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .result-message {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .result-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .result-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .score-display {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #c9a961;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .game-header h1 {
+        font-size: 32px;
+      }
+
+      .controls {
+        flex-direction: column;
+      }
+
+      .difficulty-btn {
+        width: 100%;
+      }
+
+      .game-buttons {
+        flex-direction: column;
+      }
+
+      .game-buttons button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="../figures/nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="../figures/tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="../figures/ho-chi-minh.html">Hồ Chí Minh</a></li>
+          <li><a href="../figures/hung-vuong.html">Hung Vương</a></li>
+          <li><a href="../figures/pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="../figures/ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="../figures/le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="../figures/to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="../figures/truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="../figures/pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="../figures/nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="../figures/vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="matching-game.html">Nối Cặp</a></li>
+          <li><a href="timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- GAME CONTAINER -->
+<div class="game-container">
+  <div class="game-header">
+    <h1>⏰ Trò Chơi: Sắp Xếp Timeline</h1>
+    <p>Sắp xếp các sự kiện lịch sử theo thứ tự thời gian từ cũ nhất đến mới nhất</p>
+  </div>
+
+  <div class="game-board">
+    <div class="instruction">
+      <strong>📌 Hướng dẫn:</strong> Kéo và thả các sự kiện để sắp xếp chúng theo thứ tự thời gian. 
+      Bạn có thể chọn độ khó: 4 sự kiện (dễ), 8 sự kiện (trung bình), hoặc 12 sự kiện (khó).
+    </div>
+
+    <div class="controls">
+      <button class="difficulty-btn active" onclick="setDifficulty(1)">📍 Dễ (4 sự kiện)</button>
+      <button class="difficulty-btn" onclick="setDifficulty(2)">📍 Trung Bình (8 sự kiện)</button>
+      <button class="difficulty-btn" onclick="setDifficulty(3)">📍 Khó (12 sự kiện)</button>
+    </div>
+
+    <div class="timeline-list" id="timelineList">
+      <!-- Events will be dynamically inserted here -->
+    </div>
+
+    <div class="game-buttons">
+      <button class="btn btn-gold" onclick="checkTimeline()">✓ Kiểm Tra Đáp Án</button>
+      <button class="btn btn-outline" onclick="resetTimeline()">↺ Làm Lại</button>
+    </div>
+
+    <div class="result-message" id="resultMessage"></div>
+    <div class="score-display" id="scoreDisplay"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script>
+  const allEvents = [
+    { year: -2879, display: '2879 TCN', event: 'Hung Vương lập nước Văn Lang' },
+    { year: -258, display: '258 TCN', event: 'Thục Phán thống nhất đất nước' },
+    { year: 1010, display: '1010', event: 'Lý Công Uẩn xây dựng Thăng Long (Hà Nội)' },
+    { year: 1127, display: '1127', event: 'Trần Hưng Đạo được sinh ra' },
+    { year: 1287, display: '1287', event: 'Trận Bạch Đằng - đánh bại quân Mông Nguyên' },
+    { year: 1380, display: '1380', event: 'Nguyễn Trãi được sinh ra' },
+    { year: 1427, display: '1427', event: 'Khởi Nghĩa Lam Sơn thành công' },
+    { year: 1726, display: '1726', event: 'Lê Quý Đôn được sinh ra' },
+    { year: 1772, display: '1772', event: 'Khởi Nghĩa Tây Sơn' },
+    { year: 1858, display: '1858', event: 'Chiến dịch Pháp - Việt bắt đầu' },
+    { year: 1890, display: '1890', event: 'Hồ Chí Minh được sinh ra' },
+    { year: 1945, display: '1945', event: 'Cách Mạng Tháng Tám - Việt Nam độc lập' }
+  ];
+
+  let currentDifficulty = 1;
+  let currentEvents = [];
+
+  function setDifficulty(level) {
+    currentDifficulty = level;
+    const btns = document.querySelectorAll('.difficulty-btn');
+    btns.forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.difficulty-btn')[level - 1].classList.add('active');
+    
+    let eventCount = level === 1 ? 4 : level === 2 ? 8 : 12;
+    currentEvents = allEvents.slice(0, eventCount).sort(() => Math.random() - 0.5);
+    
+    renderTimeline();
+    resetTimeline();
+  }
+
+  function renderTimeline() {
+    const list = document.getElementById('timelineList');
+    list.innerHTML = '';
+    
+    currentEvents.forEach((event, index) => {
+      const div = document.createElement('div');
+      div.className = 'timeline-item';
+      div.draggable = true;
+      div.textContent = event.display + ' - ' + event.event;
+      div.dataset.year = event.year;
+      
+      div.addEventListener('dragstart', dragStart);
+      div.addEventListener('dragover', dragOver);
+      div.addEventListener('drop', drop);
+      div.addEventListener('dragend', dragEnd);
+      
+      list.appendChild(div);
+    });
+  }
+
+  let draggedElement = null;
+
+  function dragStart(e) {
+    draggedElement = this;
+    this.classList.add('dragging');
+  }
+
+  function dragOver(e) {
+    e.preventDefault();
+  }
+
+  function drop(e) {
+    e.preventDefault();
+    if (draggedElement !== this) {
+      const list = document.getElementById('timelineList');
+      const allItems = [...list.children];
+      const draggedIndex = allItems.indexOf(draggedElement);
+      const targetIndex = allItems.indexOf(this);
+      
+      if (draggedIndex < targetIndex) {
+        this.parentNode.insertBefore(draggedElement, this.nextSibling);
+      } else {
+        this.parentNode.insertBefore(draggedElement, this);
+      }
+    }
+  }
+
+  function dragEnd(e) {
+    this.classList.remove('dragging');
+  }
+
+  function checkTimeline() {
+    const items = document.querySelectorAll('.timeline-item');
+    let correct = 0;
+    
+    items.forEach((item, index) => {
+      const year = parseInt(item.dataset.year);
+      const isCorrect = index === 0 || year >= parseInt(items[index - 1].dataset.year);
+      
+      item.classList.remove('correct', 'incorrect');
+      
+      if (isCorrect) {
+        item.classList.add('correct');
+        correct++;
+      } else {
+        item.classList.add('incorrect');
+      }
+    });
+    
+    const resultMsg = document.getElementById('resultMessage');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const total = items.length;
+    
+    if (correct === total) {
+      resultMsg.textContent = '🎉 Tuyệt vời! Bạn sắp xếp đúng tất cả sự kiện!';
+      resultMsg.classList.remove('error');
+      resultMsg.classList.add('success');
+      scoreDisplay.textContent = `Điểm: ${total}/${total}`;
+    } else {
+      resultMsg.textContent = `❌ Bạn sắp xếp đúng ${correct}/${total} sự kiện. Hãy kiểm tra lại!`;
+      resultMsg.classList.remove('success');
+      resultMsg.classList.add('error');
+      scoreDisplay.textContent = `Điểm: ${correct}/${total}`;
+    }
+  }
+
+  function resetTimeline() {
+    const items = document.querySelectorAll('.timeline-item');
+    items.forEach(item => {
+      item.classList.remove('correct', 'incorrect', 'dragging');
+    });
+    document.getElementById('resultMessage').className = 'result-message';
+    document.getElementById('resultMessage').textContent = '';
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    setDifficulty(1);
+  });
+</script>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

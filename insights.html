@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góc Cảm Nhận Học Sinh | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .share-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 8%;
+    }
+
+    .share-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .share-header h1 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 15px;
+    }
+
+    .share-header p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .share-form {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 60px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1a1a1a;
+      font-size: 16px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: "Merriweather", serif;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #c9a961;
+      box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 200px;
+    }
+
+    .featured-shares {
+      margin-top: 60px;
+    }
+
+    .featured-shares h2 {
+      font-size: 36px;
+      font-weight: 300;
+      margin-bottom: 30px;
+      color: #c9a961;
+      text-align: center;
+    }
+
+    .share-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .share-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-left: 4px solid #c9a961;
+    }
+
+    .share-card .author {
+      color: #c9a961;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .share-card .class {
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .share-card p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    @media (max-width: 768px) {
+      .share-header h1 {
+        font-size: 36px;
+      }
+
+      .share-form {
+        padding: 20px;
+      }
+
+      .share-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="../figures/hung-vuong.html">Hung Vương</a></li>
+          <li><a href="../figures/tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="../figures/nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="../figures/ho-chi-minh.html">Hồ Chí Minh</a></li>
+          <li><a href="../figures/pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="../figures/ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="../figures/le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="../figures/to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="../figures/truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="../figures/pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="../figures/nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="../figures/vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="./insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- SHARE CONTAINER -->
+<div class="share-container">
+  <div class="share-header">
+    <h1>Góc Cảm Nhận Học Sinh</h1>
+    <p>Chia sẻ suy nghĩ, cảm nhận của bạn về các danh nhân lịch sử Việt Nam</p>
+  </div>
+
+  <form class="share-form" onsubmit="handleShareSubmit(event)">
+    <div class="form-group">
+      <label for="name">Họ và Tên</label>
+      <input type="text" id="name" name="name" placeholder="Nhập tên của bạn" required>
+    </div>
+
+    <div class="form-group">
+      <label for="class">Lớp</label>
+      <select id="class" name="class" required>
+        <option value="">Chọn lớp</option>
+        <option value="7">Lớp 7</option>
+        <option value="8">Lớp 8</option>
+        <option value="9">Lớp 9</option>
+        <option value="10">Lớp 10</option>
+        <option value="11">Lớp 11</option>
+        <option value="12">Lớp 12</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="figure">Danh Nhân (tùy chọn)</label>
+      <select id="figure" name="figure">
+        <option value="">Không chọn</option>
+        <option value="Nguyễn Trãi">Nguyễn Trãi</option>
+        <option value="Trần Hưng Đạo">Trần Hưng Đạo</option>
+        <option value="Hồ Chí Minh">Hồ Chí Minh</option>
+        <option value="Hung Vương">Hung Vương</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="message">Chia Sẻ Cảm Nhận Của Bạn</label>
+      <textarea id="message" name="message" placeholder="Viết suy nghĩ, cảm nhận hoặc bài học bạn rút ra từ các danh nhân lịch sử..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-gold" style="width: 100%;">Gửi Chia Sẻ</button>
+  </form>
+
+  <div class="featured-shares">
+    <h2>Những Chia Sẻ Nổi Bật</h2>
+    
+    <div class="share-cards">
+      <div class="share-card">
+        <div class="author">Lê Minh Anh</div>
+        <div class="class">Lớp 10A1</div>
+        <p>"Qua tìm hiểu về Trần Hưng Đạo, mình học được rằng trí tuệ có thể thắng 
+        quyền lực. Dù quân Nguyên mạnh hơn, nhưng ông đã dùng tính toán chiến lược 
+        để giành chiến thắng. Điều này dạy mình rằng trong cuộc sống, chúng ta cần 
+        suy nghĩ sâu sắc hơn là chỉ dựa vào sức mạnh."</p>
+      </div>
+
+      <div class="share-card">
+        <div class="author">Nguyễn Thảo Vy</div>
+        <div class="class">Lớp 11B2</div>
+        <p>"Tư tưởng 'Dân vị quý, Xã Tắc thứ, Vương Vi nhẹ' của Nguyễn Trãi 
+        quả thực sâu sắc. Nó nhắc nhở chúng ta rằng những người lãnh đạo cần phải 
+        đặt lợi ích của dân chúng lên hàng đầu. Đó là một bài học vô cùng quý giá 
+        cho thế hệ chúng ta."</p>
+      </div>
+
+      <div class="share-card">
+        <div class="author">Trần Duy Anh</div>
+        <div class="class">Lớp 9C</div>
+        <p>"Hồ Chí Minh là một hình mẫu về sự kiên cường và tận tụy. Suốt 50 năm 
+        cuộc đời, ông chỉ có một mục tiêu: giải phóng đất nước. Mình cảm thấy 
+        rất thán phục quyết tâm đó và muốn có cùng sự quyết tâm trong công việc 
+        học tập của mình."</p>
+      </div>
+
+      <div class="share-card">
+        <div class="author">Phạm Hà Anh</div>
+        <div class="class">Lớp 10C2</div>
+        <p>"Hung Vương là biểu tượng của sự sáng lập và xây dựng nên quốc gia. 
+        Dù trong hoàn cảnh khó khăn, các vị vua này vẫn xây dựng nên những vương quốc 
+        vĩ đại. Đó là lý do tôi yêu thích giai đoạn lịch sử này."</p>
+      </div>
+
+      <div class="share-card">
+        <div class="author">Hoàng Minh Hiếu</div>
+        <div class="class">Lớp 11A</div>
+        <p>"Học về lịch sử không chỉ là học những sự kiện cũ. Nó là học về những 
+        con người thực sự, những quyết định khó khăn mà họ phải đưa ra, và những 
+        giá trị mà họ bảo vệ. Vietnam Legacy giúp mình hiểu rõ hơn về điều này."</p>
+      </div>
+
+      <div class="share-card">
+        <div class="author">Võ Thanh Linh</div>
+        <div class="class">Lớp 10B3</div>
+        <p>"Mình đã khám phá được nhiều khía cạnh mới của các danh nhân lịch sử. 
+        Chúng không phải chỉ là những tên tuổi trong sách, mà là những con người 
+        thực sự với những ước mơ, hoài bão và hy sinh. Cảm ơn Vietnam Legacy 
+        vì đã giúp mình nhìn thấy điều này."</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script>
+  function handleShareSubmit(event) {
+    event.preventDefault();
+    
+    const name = document.getElementById('name').value;
+    const className = document.getElementById('class').value;
+    const figure = document.getElementById('figure').value || 'Không chọn';
+    
+    alert(`Cảm ơn ${name} (Lớp ${className}) đã chia sẻ!\n\nBài viết của bạn sẽ được xem xét 
+và có thể được đưa lên trang Góc Cảm Nhận Học Sinh.\n\nChúng tôi rất trân trọng suy nghĩ của bạn!`);
+    
+    document.querySelector('.share-form').reset();
+  }
+</script>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Về Dự Án | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .hero-about {
+      height: 400px;
+      background: linear-gradient(135deg, #c9a961 0%, #8b7353 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-about h1 {
+      font-size: 56px;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .content-section {
+      padding: 80px 10%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .content-section h2 {
+      font-size: 36px;
+      font-weight: 300;
+      letter-spacing: 1px;
+      margin-bottom: 30px;
+      color: #c9a961;
+    }
+
+    .content-section p {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .content-section ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .content-section li {
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .content-section li:before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #c9a961;
+      font-weight: bold;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .objective-card {
+      background: #f8f7f3;
+      padding: 30px;
+      border-left: 4px solid #c9a961;
+      border-radius: 8px;
+    }
+
+    .objective-card h3 {
+      color: #c9a961;
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .objectives-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-about h1 {
+        font-size: 36px;
+      }
+
+      .content-section {
+        padding: 50px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="../figures/hung-vuong.html">Hung Vương</a></li>
+          <li><a href="../figures/tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="../figures/nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="../figures/ho-chi-minh.html">Hồ Chí Minh</a></li>
+          <li><a href="../figures/pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="../figures/ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="../figures/le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="../figures/to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="../figures/truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="../figures/pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="../figures/nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="../figures/vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-about">
+  <h1>Về Dự Án Vietnam Legacy</h1>
+</div>
+
+<!-- LÝ DO CHỌN ĐỀ TÀI -->
+<section class="content-section">
+  <h2>Lý Do Chọn Đề Tài</h2>
+  <p>
+    Lịch sử không phải chỉ là những trang sách khô cằn hay những ngày tháng cũ kỹ. 
+    Lịch sử là cuộc sống của những con người thực sự, những quyết định đã định hình 
+    nước ta, những đóng góp để lại giá trị vượt thời gian.
+  </p>
+  <p>
+    <strong>Vietnam Legacy</strong> được tạo ra để kết nối các em học sinh với di sản 
+    này – không chỉ qua kiến thức mà qua <strong>cảm xúc, tương tác và trải nghiệm</strong>.
+  </p>
+</section>
+
+<!-- MỤC TIÊU GIÁO DỤC -->
+<section class="content-section">
+  <h2>Mục Tiêu Giáo Dục</h2>
+  <div class="objectives-grid">
+    <div class="objective-card">
+      <h3>🎯 Tạo Hiểu Biết Sâu</h3>
+      <p>Giúp em hiểu rõ những danh nhân lịch sử không chỉ qua sự kiện mà qua bối cảnh, 
+      con người thực sự và những lựa chọn của họ.</p>
+    </div>
+    <div class="objective-card">
+      <h3>💭 Phát Triển Tư Duy Lịch Sử</h3>
+      <p>Rèn luyện khả năng phân tích, so sánh, đánh giá các sự kiện lịch sử qua các 
+      bằng chứng và góc nhìn khác nhau.</p>
+    </div>
+    <div class="objective-card">
+      <h3>🎮 Học Thông Qua Trải Nghiệm</h3>
+      <p>Sử dụng các công cụ tương tác như quiz, game, timeline để làm cho việc học 
+      trở nên vui vẻ và hiệu quả hơn.</p>
+    </div>
+    <div class="objective-card">
+      <h3>💡 Kết Nối Quá Khứ Với Hiện Tại</h3>
+      <p>Giúp em nhận ra giá trị đạo đức và bài học từ các danh nhân có thể áp dụng 
+      trong cuộc sống hôm nay.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ĐỐI TƯỢNG NGƯỜI XEM -->
+<section class="content-section">
+  <h2>Đối Tượng Người Xem</h2>
+  <ul>
+    <li><strong>Học sinh THCS (7-9)</strong>: Tìm hiểu danh nhân lịch sử theo chương trình học</li>
+    <li><strong>Học sinh THPT (10-12)</strong>: Nghiên cứu sâu, phân tích tư tưởng và đóng góp</li>
+    <li><strong>Giáo viên lịch sử</strong>: Sử dụng tài liệu để dạy học hiện đại, tương tác</li>
+    <li><strong>Những ai yêu thích lịch sử Việt Nam</strong>: Khám phá di sản văn hóa quốc gia</li>
+  </ul>
+</section>
+
+<!-- PHƯƠNG PHÁP THỰC HIỆN -->
+<section class="content-section">
+  <h2>Phương Pháp Thực Hiện</h2>
+  <p>
+    Dự án <strong>Vietnam Legacy</strong> được xây dựng với <strong>phương pháp học tập hiện đại</strong>, 
+    kết hợp giữa lý thuyết và thực hành:
+  </p>
+  <ul>
+    <li><strong>Nghiên cứu tài liệu</strong>: Thu thập từ sách, tạp chí, tư liệu lịch sử uy tín</li>
+    <li><strong>Phỏng vấn & tham khảo ý kiến</strong>: Từ giáo viên lịch sử, sử gia và nhân vật lịch sử</li>
+    <li><strong>Không lạm dụng AI</strong>: Sử dụng AI chỉ để hỗ trợ cơ sở dữ liệu, không tự động hóa nội dung lịch sử</li>
+    <li><strong>Thiết kế UX/UI thân thiện</strong>: Giao diện dễ sử dụng cho mọi độ tuổi</li>
+    <li><strong>Các công cụ tương tác</strong>: Quiz, game, bản đồ, timeline để tăng cường engagement</li>
+    <li><strong>Kiểm chứng độ chính xác</strong>: Mỗi thông tin được kiểm chứng kỹ lưỡng trước khi đăng</li>
+  </ul>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tạ Tùng | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .figure-hero {
+      background: linear-gradient(135deg, #7a5c2e 0%, #9a7c4e 100%);
+      color: white;
+      padding: 80px 8%;
+    }
+
+    .figure-hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .figure-hero-image {
+      background: linear-gradient(135deg, #6b5b4a 0%, #4a3a2a 100%);
+      height: 400px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 150px;
+      color: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info h1 {
+      font-size: 56px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .figure-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 300;
+      margin: 60px 0 30px 0;
+      color: #c9a961;
+      border-bottom: 2px solid #c9a961;
+      padding-bottom: 15px;
+    }
+
+    .section-text {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .quote {
+      background: #f8f7f3;
+      padding: 30px;
+      border-left: 4px solid #c9a961;
+      font-size: 18px;
+      font-style: italic;
+      color: #555;
+      margin: 40px 0;
+      border-radius: 4px;
+    }
+
+    .timeline {
+      margin: 40px 0;
+    }
+
+    .timeline-item {
+      padding: 20px;
+      margin: 20px 0;
+      background: white;
+      border-left: 4px solid #c9a961;
+      border-radius: 4px;
+    }
+
+    .timeline-item .year {
+      color: #c9a961;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item .event {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .achievement-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 4px solid #c9a961;
+    }
+
+    .achievement-card h3 {
+      color: #c9a961;
+      margin-bottom: 15px;
+      font-size: 18px;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .achievement-card h3::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: linear-gradient(135deg, #c9a961 0%, #a88540 100%);
+      border-radius: 50%;
+    }
+
+    @media (max-width: 768px) {
+      .figure-hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-hero h1 {
+        font-size: 36px;
+      }
+
+      .achievements {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="hung-vuong.html">Hung Vương</a></li>
+          <li><a href="tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="ho-chi-minh.html">Hồ ChÍ Minh</a></li>
+          <li><a href="pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- FIGURE HERO -->
+<section class="figure-hero">
+  <div class="figure-hero-content">
+    <div class="figure-hero-image">🎭</div>
+    <div class="figure-hero-info">
+      <h1>Tạ Tùng</h1>
+      <p class="period">1633 – 1696</p>
+      <span class="category">Ngoại Giao & Văn Hóa</span>
+      <p style="font-size: 18px; margin-top: 20px; line-height: 1.8;">
+        Diplomat tài ba, ông đã cân bằng các lực lượng chính trị khác nhau để bảo vệ lợi ích Việt Nam. 
+        Tạ Tùng không chỉ làm chính sách mà còn góp phần bảo tồn văn hóa dân tộc.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURE CONTENT -->
+<section class="figure-content">
+  <!-- TIỂU SỬ -->
+  <h2 class="section-title">Tiểu Sử Chi Tiết</h2>
+  <div class="section-text">
+    Tạ Tùng sinh năm 1633 trong gia đình quan lại danh giá. Ông được đào tạo sâu sắc về kinh học, 
+    lịch sử và thực vụ chính trị. Trong thời kỳ chia cắt Đại Việt (Trịnh-Nguyễn), 
+    Tạ Tùng là một trong những nhân vật chính trị quan trọng.
+  </div>
+
+  <div class="section-text">
+    Là nhà ngoại giao tài ba, Tạ Tùng đã sử dụng triết lý "Hòa mà không đồng ý, 
+    khác mà không thù địch" để điều hành chính sách lâu dài. Ông không chỉ lo công việc quốc gia 
+    mà còn quan tâm đến văn hóa, suy tư và phát triển của xã hội.
+  </div>
+
+  <!-- DÒNG THỜI GIAN -->
+  <h2 class="section-title">Dòng Thời Gian</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">1633</div>
+      <div class="event">Sinh ra trong gia đình quan lại danh giá</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1660</div>
+      <div class="event">Bắt đầu công việc chính trị, tham gia ngoại giao</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1680</div>
+      <div class="event">Giữ các vị trí quan trọng trong chính phủ Nguyễn phương</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1696</div>
+      <div class="event">Mất, để lại di sản chính trị và ngoại giao quan trọng</div>
+    </div>
+  </div>
+
+  <!-- ĐÓNG GÓP & SỰ NGHIỆP -->
+  <h2 class="section-title">Sự Nghiệp & Đóng Góp</h2>
+  <div class="achievements">
+    <div class="achievement-card">
+      <h3>Ngoại Giao Tinh Tế</h3>
+      <p>Cân bằng các lực lượng chính trị khác nhau, bảo vệ lợi ích của Đại Việt qua các hiệp ước.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Duy Trì Cân Bằng Quyền Lực</h3>
+      <p>Sử dụng trí tuệ để duy trì sự cân bằng giữa các lực lượng, tránh xung đột không cần thiết.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Bảo Tồn Văn Hóa</h3>
+      <p>Thúc đẩy việc bảo tồn văn hóa truyền thống, hỗ trợ sự phát triển của học vấn.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Cải Tổ Hành Chính</h3>
+      <p>Góp phần vào việc hoàn thiện cơ chế hành chính, nâng cao hiệu quả quản lý.</p>
+    </div>
+  </div>
+
+  <!-- DANH NGÔN & SỰ KIỆN LỊCH SỬ -->
+  <h2 class="section-title">Danh Ngôn & Sự Kiện Lịch Sử</h2>
+  <div class="quote">
+    Lời Nói Khôn Ngoan Thắng Tranh Chấp
+    <p style="margin-top: 15px; font-size: 16px;">
+      "Lời nói khôn ngoan có thể giải quyết nhiều tranh chấp. 
+      Hãy lắng nghe và hiểu trước khi phán xét." - Tạ Tùng
+    </p>
+  </div>
+
+  <div class="quote">
+    Đặt Lợi Ích Dân Tộc Lên Trên
+    <p style="margin-top: 15px; font-size: 16px;">
+      "Lợi ích của dân tộc phải được đặt lên trên tất cả những xung đột cá nhân. 
+      Chỉ như vậy mới có thể xây dựng một đất nước mạnh." - Tạ Tùng
+    </p>
+  </div>
+
+  <!-- BÀI HỌC CHO HÔM NAY -->
+  <h2 class="section-title">Bài Học Cho Hôm Nay</h2>
+  <div style="margin: 30px 0;">
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>1. Khôn Ngoan Chính Trị</strong><br>
+      Tạ Tùng cho chúng ta bài học về khôn ngoan trong chính trị - làm cách nào để duy trì ổn định 
+      mà không phải lúc nào cũng dùng đến sức mạnh.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>2. Ngoại Giao Là Niềm Tin</strong><br>
+      Thành công của ngoại giao không phải dựa vào quyền lực quân sự mà dựa vào sự tin tưởng 
+      và sự hiểu biết lẫn nhau.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333;">
+      <strong>3. Văn Hóa Là Nền Tảng</strong><br>
+      Tạ Tùng nhận ra rằng việc bảo tồn và phát triển văn hóa là một phần không thể tách rời 
+      từ ngoại giao và chính trị.
+    </p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
+

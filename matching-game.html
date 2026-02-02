@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nối Cặp | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .game-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 80px 20px;
+    }
+
+    .game-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .game-header h1 {
+      font-size: 48px;
+      font-weight: 300;
+      margin-bottom: 15px;
+    }
+
+    .game-header p {
+      font-size: 18px;
+      color: #555;
+    }
+
+    .game-board {
+      background: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .matching-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 40px 0;
+    }
+
+    .matching-col {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .matching-col h3 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #c9a961;
+      border-bottom: 2px solid #c9a961;
+      padding-bottom: 15px;
+    }
+
+    .matching-item {
+      padding: 15px 20px;
+      background: #f8f7f3;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-size: 15px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .matching-item:hover {
+      border-color: #c9a961;
+      background: #f0ebe3;
+      transform: translateY(-2px);
+    }
+
+    .matching-item.selected {
+      border-color: #c9a961;
+      background: #c9a961;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+    }
+
+    .matching-item.correct {
+      border-color: #28a745;
+      background: #28a745;
+      color: white;
+      font-weight: 600;
+    }
+
+    .matching-item.incorrect {
+      border-color: #dc3545;
+      background: #dc3545;
+      color: white;
+    }
+
+    .instruction {
+      background: linear-gradient(135deg, #f0f5ff 0%, #e8f0ff 100%);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      font-size: 15px;
+      line-height: 1.7;
+      border-left: 4px solid #4a90e2;
+    }
+
+    .game-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .game-buttons button {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .result-message {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .result-message.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      display: block;
+    }
+
+    .result-message.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+      display: block;
+    }
+
+    .score-display {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+      color: #c9a961;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .game-header h1 {
+        font-size: 32px;
+      }
+
+      .matching-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .game-buttons {
+        flex-direction: column;
+      }
+
+      .game-buttons button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="../figures/nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="../figures/tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="../figures/ho-chi-minh.html">Hồ Chí Minh</a></li>
+          <li><a href="../figures/hung-vuong.html">Hung Vương</a></li>
+          <li><a href="../figures/pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="../figures/ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="../figures/le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="../figures/to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="../figures/truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="../figures/pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="../figures/nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="../figures/vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="matching-game.html">Nối Cặp</a></li>
+          <li><a href="timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- GAME CONTAINER -->
+<div class="game-container">
+  <div class="game-header">
+    <h1>🧩 Trò Chơi: Nối Cặp</h1>
+    <p>Nối danh nhân với những đóng góp hoặc sự kiện nổi bật của họ</p>
+  </div>
+
+  <div class="game-board">
+    <div class="instruction">
+      <strong>📌 Hướng dẫn:</strong> Nhấp vào một danh nhân ở cột trái, rồi nhấp vào một 
+      đóng góp ở cột phải để nối cặp. Sau khi nối đủ 4 cặp, nhấp "Kiểm Tra Đáp Án".
+    </div>
+
+    <div id="matchingArea">
+      <div class="matching-container">
+        <div class="matching-col">
+          <h3>👥 Danh Nhân</h3>
+          <div class="matching-item" data-id="1">Nguyễn Trãi</div>
+          <div class="matching-item" data-id="2">Trần Hưng Đạo</div>
+          <div class="matching-item" data-id="3">Hồ Chí Minh</div>
+          <div class="matching-item" data-id="4">Hung Vương</div>
+        </div>
+
+        <div class="matching-col">
+          <h3>⭐ Đóng Góp</h3>
+          <div class="matching-item" data-id="A">Bình Ngô Đại Cáo (tuyên ngôn độc lập)</div>
+          <div class="matching-item" data-id="B">Trận Bạch Đằng (chiến thắng chống Mông)</div>
+          <div class="matching-item" data-id="C">Cách Mạng Tháng Tám (1945)</div>
+          <div class="matching-item" data-id="D">Lập nên nước Văn Lang</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-buttons">
+      <button class="btn btn-gold" onclick="checkMatching()">✓ Kiểm Tra Đáp Án</button>
+      <button class="btn btn-outline" onclick="resetMatching()">↺ Làm Lại</button>
+    </div>
+
+    <div class="result-message" id="resultMessage"></div>
+    <div class="score-display" id="scoreDisplay"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script>
+  // Correct answers: figure ID -> achievement ID
+  const correctAnswers = {
+    '1': 'A', // Nguyễn Trãi -> Bình Ngô Đại Cáo
+    '2': 'B', // Trần Hưng Đạo -> Trận Bạch Đằng
+    '3': 'C', // Hồ Chí Minh -> Cách Mạng Tháng Tám
+    '4': 'D'  // Hung Vương -> Văn Lang
+  };
+
+  let selectedFigure = null;
+  let matches = {}; // { figureId: achievementId }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    addEventListeners();
+  });
+
+  function addEventListeners() {
+    const items = document.querySelectorAll('.matching-item');
+    items.forEach(item => {
+      item.addEventListener('click', function() {
+        const id = this.getAttribute('data-id');
+        const col = this.closest('.matching-col');
+        
+        // Figure column
+        if (col.querySelector('h3').textContent.includes('Danh Nhân')) {
+          document.querySelectorAll('.matching-col')[0].querySelectorAll('.matching-item').forEach(i => {
+            i.classList.remove('selected');
+          });
+          this.classList.add('selected');
+          selectedFigure = id;
+        } 
+        // Achievement column
+        else if (selectedFigure) {
+          matches[selectedFigure] = id;
+          document.querySelectorAll('.matching-col')[0].querySelectorAll('.matching-item').forEach(i => {
+            i.classList.remove('selected');
+          });
+          selectedFigure = null;
+          updateDisplay();
+        } else {
+          alert('Vui lòng chọn một danh nhân trước!');
+        }
+      });
+    });
+  }
+
+  function updateDisplay() {
+    const items = document.querySelectorAll('.matching-item');
+    items.forEach(item => {
+      const id = item.getAttribute('data-id');
+      const col = item.closest('.matching-col');
+      
+      if (col.querySelector('h3').textContent.includes('Danh Nhân')) {
+        if (matches[id]) {
+          item.style.opacity = '0.7';
+          item.title = `Đã nối với: ${document.querySelector(`[data-id="${matches[id]}"]`).textContent}`;
+        } else {
+          item.style.opacity = '1';
+          item.title = '';
+        }
+      }
+    });
+  }
+
+  function checkMatching() {
+    let correct = 0;
+    let resultText = '';
+    
+    for (const [figureId, achievementId] of Object.entries(matches)) {
+      const isCorrect = correctAnswers[figureId] === achievementId;
+      if (isCorrect) {
+        correct++;
+      }
+      
+      const figureItem = document.querySelector(`[data-id="${figureId}"]`);
+      const achievementItem = document.querySelector(`[data-id="${achievementId}"]`);
+      
+      figureItem.classList.remove('incorrect');
+      achievementItem.classList.remove('incorrect');
+      
+      if (isCorrect) {
+        figureItem.classList.add('correct');
+        achievementItem.classList.add('correct');
+      } else {
+        figureItem.classList.add('incorrect');
+        achievementItem.classList.add('incorrect');
+      }
+    }
+    
+    const resultMsg = document.getElementById('resultMessage');
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    
+    if (Object.keys(matches).length === 4) {
+      if (correct === 4) {
+        resultMsg.textContent = '🎉 Tuyệt vời! Bạn nối đúng tất cả các cặp!';
+        resultMsg.classList.remove('error');
+        resultMsg.classList.add('success');
+        scoreDisplay.textContent = `Điểm: ${correct}/4`;
+      } else {
+        resultMsg.textContent = `❌ Bạn nối đúng ${correct}/4 cặp. Hãy kiểm tra lại!`;
+        resultMsg.classList.remove('success');
+        resultMsg.classList.add('error');
+        scoreDisplay.textContent = `Điểm: ${correct}/4`;
+      }
+    } else {
+      resultMsg.textContent = `⚠️ Vui lòng nối đủ 4 cặp trước! (Hiện có ${Object.keys(matches).length}/4)`;
+      resultMsg.classList.remove('success');
+      resultMsg.classList.add('error');
+    }
+  }
+
+  function resetMatching() {
+    matches = {};
+    selectedFigure = null;
+    document.querySelectorAll('.matching-item').forEach(item => {
+      item.classList.remove('selected', 'correct', 'incorrect');
+      item.style.opacity = '1';
+      item.title = '';
+    });
+    document.getElementById('resultMessage').className = 'result-message';
+    document.getElementById('resultMessage').textContent = '';
+    document.getElementById('scoreDisplay').textContent = '';
+  }
+</script>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hung Vương | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .figure-hero {
+      background: linear-gradient(135deg, #4a3728 0%, #2d2218 100%);
+      color: white;
+      padding: 80px 8%;
+    }
+
+    .figure-hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .figure-hero-image {
+      background: linear-gradient(135deg, #d4af37 0%, #c9a961 100%);
+      height: 400px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 150px;
+      font-weight: bold;
+      color: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info h1 {
+      font-size: 56px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .figure-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 40px;
+      font-weight: 600;
+      margin: 60px 0 30px 0;
+      color: #c9a961;
+      border-bottom: 3px solid #c9a961;
+      padding-bottom: 15px;
+      letter-spacing: 0.5px;
+    }
+
+    .section-text {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #2a2a2a;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    .quote {
+      background: #f8f7f3;
+      padding: 30px;
+      border-left: 4px solid #c9a961;
+      font-size: 18px;
+      font-style: italic;
+      color: #555;
+      margin: 40px 0;
+      border-radius: 4px;
+    }
+
+    .timeline {
+      margin: 40px 0;
+    }
+
+    .timeline-item {
+      padding: 20px;
+      margin: 20px 0;
+      background: white;
+      border-left: 4px solid #c9a961;
+      border-radius: 4px;
+    }
+
+    .timeline-item .year {
+      color: #c9a961;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item .event {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .achievement-card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      border-top: 4px solid #c9a961;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+
+    .achievement-card h3 {
+      color: #2a2a2a;
+      margin-bottom: 15px;
+      font-size: 20px;
+      position: relative;
+      padding-left: 15px;
+      font-weight: 600;
+    }
+
+    .achievement-card h3::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: linear-gradient(135deg, #c9a961 0%, #a88540 100%);
+      border-radius: 50%;
+    }
+
+    .achievement-card p {
+      color: #555;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .figure-hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-hero h1 {
+        font-size: 36px;
+      }
+
+      .achievements {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="hung-vuong.html">Hung Vương</a></li>
+          <li><a href="tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="ho-chi-minh.html">Hồ ChÍ Minh</a></li>
+          <li><a href="pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- FIGURE HERO -->
+<section class="figure-hero">
+  <div class="figure-hero-content">
+    <div class="figure-hero-image">👑</div>
+    <div class="figure-hero-info">
+      <h1>Hung Vương</h1>
+      <p class="period">2879 – 258 TCN</p>
+      <span class="category">Xây Dựng Quốc Gia</span>
+      <p style="font-size: 18px; margin-top: 20px; line-height: 1.8;">
+        Các vị vua Hung Vương là những người sáng lập nên nền tảng của quốc gia Việt Nam. 
+        Từ Hung Vương Thứ Nhất đến thứ Mười Tám, các vị vua này đã xây dựng, 
+        bảo vệ và phát triển những vương quốc đầu tiên của người Việt.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURE CONTENT -->
+<section class="figure-content">
+  <!-- TIỂU SỬ -->
+  <h2 class="section-title">Tiểu Sử Chi Tiết</h2>
+  <div class="section-text">
+    Hung Vương là danh xưng chung cho các vị vua của Văn Lang và Âu Lạc - những quốc gia 
+    cổ nhất của người Việt. Theo truyền thuyết, Hung Vương Thứ Nhất (Phương Vương) sinh 
+    năm 2879 TCN và là con của Kỳ Tử - một hoàng tử người Trung Quốc đã lưu lạc đến Đông 
+    Nam Á.
+  </div>
+
+  <div class="section-text">
+    Có 18 vị Hung Vương lần lượt trị vì Văn Lang, kéo dài gần 2000 năm 
+    (từ 2879 đến 258 TCN). Mỗi vị vua đều đóng góp quan trọng vào việc xây dựng 
+    nền tảng của quốc gia và văn hóa Việt Nam.
+  </div>
+
+  <!-- BỐI CẢNH LỊCH SỬ -->
+  <h2 class="section-title">Bối Cảnh Lịch Sử</h2>
+  <div class="section-text">
+    Thời Hung Vương là thời kỳ cổ đại, khi các bộ lạc người Kinh từng sống ở vùng 
+    Cửu Chân (Thái Nguyên) bắc thì đã lên men đến Lạc Việt (Đông Bắc Việt Nam). 
+    Đây là thời kỳ tao nhân dân chưa bước ra khỏi tình trạng hoang sơ, cần những 
+    nhà lãnh đạo mạnh mẽ để tổ chức xã hội.
+  </div>
+
+  <!-- TIMELINE -->
+  <h2 class="section-title">Dòng Thời Gian</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">2879 TCN</div>
+      <div class="event">Hung Vương Thứ Nhất (Phương Vương) lập nên Văn Lang</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">Khoảng 1000 TCN</div>
+      <div class="event">Hung Vương Thứ Mười Tám (Thức Phán) lên ngôi, đánh chiếm Văn Lang</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">938 TCN</div>
+      <div class="event">Kết thúc thời Âu Lạc, bắt đầu thời Tây Hán đô hộ</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">111 TCN</div>
+      <div class="event">Hán Vũ Đế đánh chiếm Giao Châu, kết thúc giai đoạn Hung Vương</div>
+    </div>
+  </div>
+
+  <!-- ĐÓNG GÓP & SỰ NGHIỆP -->
+  <h2 class="section-title">Sự Nghiệp & Đóng Góp</h2>
+  <div class="achievements">
+    <div class="achievement-card">
+      <h3>Xây Dựng Quốc Gia</h3>
+      <p>Các Hung Vương là những người sáng lập nên những quốc gia đầu tiên 
+      của người Việt - Văn Lang và Âu Lạc.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Phát Triển Nông Nghiệp</h3>
+      <p>Dưới thời Hung Vương, nông nghiệp phát triển, dân số tăng, 
+      và nền kinh tế xã hội trở nên có tổ chức.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Tạo Nên Văn Hóa Dân Tộc</h3>
+      <p>Các Hung Vương là những người khởi xướng các tục lệ, truyền thống 
+      và các lễ hội quan trọng của người Việt.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>Tổ Chức Xã Hội</h3>
+      <p>Trong suốt khoảng thời gian dài, các Hung Vương đã bảo vệ độc lập 
+      và toàn vẹn lãnh thổ của quốc gia.</p>
+    </div>
+  </div>
+
+  <!-- TRÍCH DẪN -->
+  <h2 class="section-title">Các Sự Kiện Lịch Sử Quan Trọng</h2>
+  <div class="quote">
+    Lễ Tết Nguyên Đán
+    <p style="margin-top: 15px; font-size: 16px;">Được cho là do một vị Hung Vương khởi xướng, 
+    để tưởng nhớ các vị tiên vua và cầu phúc lộc cho dân chúng.</p>
+  </div>
+
+  <div class="quote">
+    Phong Tục Dân Gian Truyền Thống
+    <p style="margin-top: 15px; font-size: 16px;">Múa lân, múa rồng và nhiều trò chơi dân gian khác 
+    được cho là có nguồn gốc từ thời Hung Vương.</p>
+  </div>
+
+  <!-- BÀI HỌC CHO HÔM NAY -->
+  <h2 class="section-title">Bài Học Cho Hôm Nay</h2>
+  <div class="section-text">
+    Mặc dù là những vị vua xưa xưa, Hung Vương vẫn cho chúng ta những bài học quý giá:
+  </div>
+  <div style="margin: 30px 0;">
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>1. Gốc Rễ của Dân Tộc</strong><br>
+      Hiểu rõ gốc rễ, lịch sử của quốc gia giúp ta có tình yêu Việt Nam sâu sắc hơn. 
+      Hung Vương là biểu tượng của những người sáng lập nên quốc gia.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>2. Quyết Tâm Xây Dựng</strong><br>
+      Dù điều kiện khó khăn, các Hung Vương vẫn xây dựng nên những quốc gia vĩ đại. 
+      Điều này dạy ta về sức mạnh của quyết tâm và sự kiên trì.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333;">
+      <strong>3. Bảo Tồn Văn Hóa</strong><br>
+      Các Hung Vương tạo nên những tục lệ, truyền thống mà cho đến hôm nay 
+      chúng ta vẫn giữ gìn. Điều này cho ta thấy tầm quan trọng của việc bảo tồn văn hóa.
+    </p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
+

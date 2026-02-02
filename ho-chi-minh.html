@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hồ Chí Minh | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .figure-hero {
+      background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+      color: white;
+      padding: 80px 8%;
+    }
+
+    .figure-hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .figure-hero-image {
+      background: linear-gradient(135deg, #e52e3f 0%, #9a0000 100%);
+      height: 400px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 150px;
+      color: rgba(255,255,255,0.9);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info h1 {
+      font-size: 56px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .figure-hero-info p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .figure-hero-info .period {
+      font-size: 20px;
+      opacity: 0.95;
+      margin-bottom: 20px;
+      color: #c9a961;
+    }
+
+    .figure-hero-info .category {
+      display: inline-block;
+      background: rgba(255,255,255,0.25);
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .figure-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 36px;
+      font-weight: 300;
+      margin: 60px 0 30px 0;
+      color: #c9a961;
+      border-bottom: 2px solid #c9a961;
+      padding-bottom: 15px;
+    }
+
+    .section-text {
+      font-size: 18px;
+      line-height: 1.9;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .quote {
+      background: #f8f7f3;
+      padding: 30px;
+      border-left: 4px solid #c9a961;
+      font-size: 18px;
+      font-style: italic;
+      color: #555;
+      margin: 40px 0;
+      border-radius: 4px;
+    }
+
+    .timeline {
+      margin: 40px 0;
+    }
+
+    .timeline-item {
+      padding: 20px;
+      margin: 20px 0;
+      background: white;
+      border-left: 4px solid #c9a961;
+      border-radius: 4px;
+    }
+
+    .timeline-item .year {
+      color: #c9a961;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-item .event {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.7;
+    }
+
+    .achievements {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .achievement-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      border-top: 4px solid #c9a961;
+    }
+
+    .achievement-card h3 {
+      color: #c9a961;
+      margin-bottom: 15px;
+      font-size: 18px;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .achievement-card h3::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: linear-gradient(135deg, #c9a961 0%, #a88540 100%);
+      border-radius: 50%;
+    }
+
+    @media (max-width: 768px) {
+      .figure-hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .figure-hero h1 {
+        font-size: 36px;
+      }
+
+      .achievements {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="../categories/military.html">Quân Sự</a></li>
+          <li><a href="../categories/culture.html">Văn Hóa</a></li>
+          <li><a href="../categories/science.html">Khoa Học</a></li>
+          <li><a href="../categories/education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="hung-vuong.html">Hung Vương</a></li>
+          <li><a href="tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="ho-chi-minh.html">Hồ ChÍ Minh</a></li>
+          <li><a href="pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- FIGURE HERO -->
+<section class="figure-hero">
+  <div class="figure-hero-content">
+    <div class="figure-hero-image">⭐</div>
+    <div class="figure-hero-info">
+      <h1>Hồ Chí Minh</h1>
+      <p class="period">1890 – 1969</p>
+      <span class="category">Cách Mạng & Lãnh Đạo</span>
+      <p style="font-size: 18px; margin-top: 20px; line-height: 1.8;">
+        Nhà lãnh đạo vĩ đại, người đã dành cả cuộc đời để đấu tranh giành độc lập, 
+        thống nhất đất nước. Hồ Chí Minh là biểu tượng của tinh thần yêu nước, 
+        kiên cường và tận tụy vì tương lai của Việt Nam.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FIGURE CONTENT -->
+<section class="figure-content">
+  <!-- TIỂU SỬ -->
+  <h2 class="section-title">Tiểu Sử Chi Tiết</h2>
+  <div class="section-text">
+    Hồ Chí Minh sinh năm 1890 tại Nghệ An với tên khai sinh Nguyễn Sinh Cung. Ông là con của Nguyễn Sinh Sắc, 
+    một quan chữ Nôm thời nhà Vương. Từ nhỏ, Hồ Chí Minh được bồi dưỡng trong gia đình có truyền thống yêu nước mạnh mẽ. 
+    Năm 1912, ông rời Việt Nam để đi tìm cách giải phóng đất nước.
+  </div>
+
+  <div class="section-text">
+    Tại Pháp, Hồ Chí Minh gặp gỡ các lãnh đạo cộng sản quốc tế và dần hình thành tư tưởng cộng sản. 
+    Năm 1930, ông thành lập Đảng Cộng Sản Đông Dương, khai sinh phong trào cộng sản Việt Nam. 
+    Ông trở thành biểu tượng của độc lập và tự do, lãnh đạo dân tộc Việt Nam vượt qua nhiều khó khăn để đạt được tự do.
+  </div>
+
+  <!-- DÒNG THỜI GIAN -->
+  <h2 class="section-title">Dòng Thời Gian</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="year">1890</div>
+      <div class="event">Sinh ra tại Nghệ An với tên Nguyễn Sinh Cung</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1912</div>
+      <div class="event">Rời Việt Nam, đi Pháp tìm cách giải phóng đất nước</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1930</div>
+      <div class="event">Thành lập Đảng Cộng Sản Đông Dương tại Hồng Kông</div>
+    </div>
+    <div class="timeline-item">
+      <div class="year">1945</div>
+      <div class="event">Khởi xướng Cách mạng Tháng Tám, lập Nước Việt Nam Dân Chủ Cộng Hòa</div>
+    </div>
+  </div>
+
+  <!-- ĐÓNG GÓP & SỰ NGHIỆP -->
+  <h2 class="section-title">Sự Nghiệp & Đóng Góp</h2>
+  <div class="achievements">
+    <div class="achievement-card">
+      <h3>🇻🇳 Giành Độc Lập Quốc Gia</h3>
+      <p>Lãnh đạo Cách mạng Tháng Tám năm 1945, lập nên Nước Việt Nam Dân Chủ Cộng Hòa lần đầu tiên trong lịch sử.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>📝 Tuyên Ngôn Độc Lập</h3>
+      <p>Tuyên Ngôn Độc Lập ngày 2/9/1945 khẳng định quyền tự quyết của dân tộc Việt Nam trước thế giới.</p>
+    </div>
+    <div class="achievement-card">
+      <h3>💪 Đấu Tranh Chống Thực Dân</h3>
+      <p>Lãnh đạo quân đội Việt Minh kháng chiến chống Pháp (1945-1954) và chiến tranh chống Mỹ (1955-1975).</p>
+    </div>
+    <div class="achievement-card">
+      <h3>🕊️ Hướng Dẫn Thống Nhất Nước</h3>
+      <p>Mặc dù mất năm 1969, tư tưởng của ông dẫn dắt quốc gia đến thống nhất hoàn toàn năm 1975.</p>
+    </div>
+  </div>
+
+  <!-- DANH NGÔN & SỰ KIỆN LỊCH SỬ -->
+  <h2 class="section-title">Danh Ngôn & Sự Kiện Lịch Sử</h2>
+  <div class="quote">
+    Độc Lập & Tự Do
+    <p style="margin-top: 15px; font-size: 16px;">
+      "Không có gì quý hơn độc lập và tự do. Việt Nam sẽ là một nước độc lập, 
+      sẽ là một nước tự do." - Hồ Chí Minh
+    </p>
+  </div>
+
+  <div class="quote">
+    Tin Tưởng Vào Chiến Thắng
+    <p style="margin-top: 15px; font-size: 16px;">
+      "Các bạn phải tin tưởng rằng Việt Nam sẽ độc lập, chắc chắn sẽ độc lập. 
+      Chúng ta sẽ chiến thắng." - Hồ Chí Minh
+    </p>
+  </div>
+
+  <!-- BÀI HỌC CHO HÔM NAY -->
+  <h2 class="section-title">Bài Học Cho Hôm Nay</h2>
+  <div style="margin: 30px 0;">
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>1. Quyết Tâm & Kiên Trì</strong><br>
+      Hồ Chí Minh dành 50 năm cuộc đời để đấu tranh cho độc lập. 
+      Bài học là: khi có mục tiêu cao đẹp, ta phải sẵn sàng hy sinh và kiên trì.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333; margin-bottom: 15px;">
+      <strong>2. Yêu Nước Vô Điều Kiện</strong><br>
+      Yêu nước không phải những lời nói suông. Hồ Chí Minh chứng minh 
+      rằng yêu nước là hành động, quyết tâm và hy sinh thực sự.
+    </p>
+    <p style="font-size: 18px; line-height: 1.9; color: #333;">
+      <strong>3. Liên Kết Khối Đại Đoàn Kết</strong><br>
+      Hồ Chí Minh biết cách kết hợp các lực lượng khác nhau để tạo nên 
+      khối đại đoàn kết nhằm mục tiêu chung của dân tộc.
+    </p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
+
+

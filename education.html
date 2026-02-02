@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lĩnh Vực Giáo Dục | Vietnam Legacy</title>
+  <link rel="stylesheet" href="../../assets/css/global.css">
+  <style>
+    .category-hero {
+      background: linear-gradient(135deg, #2d5016 0%, #1a3009 100%);
+      color: white;
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .category-hero h1 {
+      font-size: 56px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    .category-hero p {
+      font-size: 20px;
+      opacity: 0.9;
+    }
+
+    .category-content {
+      padding: 80px 8%;
+    }
+
+    .figures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .figure-card {
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .figure-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(45, 80, 22, 0.3);
+    }
+
+    .figure-image {
+      background: linear-gradient(135deg, #c9a961 0%, #a0826d 100%);
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .figure-info {
+      padding: 30px;
+    }
+
+    .figure-info h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #1a1a1a;
+    }
+
+    .figure-info .period {
+      color: #c9a961;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .figure-info p {
+      font-size: 16px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .figure-card a {
+      color: #c9a961;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .figure-card a:hover {
+      color: #8b7353;
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 768px) {
+      .category-hero h1 {
+        font-size: 36px;
+      }
+
+      .figures-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="navbar">
+    <a href="../../index.html" class="navbar-logo">Vietnam Legacy</a>
+    <ul class="navbar-links">
+      <li><a href="../../index.html">Trang Chủ</a></li>
+      <li class="dropdown">
+        <a href="#">Khám Phá</a>
+        <ul class="dropdown-menu">
+          <li><a href="../overview/about.html">Về Dự Án</a></li>
+          <li><a href="military.html">Quân Sự</a></li>
+          <li><a href="culture.html">Văn Hóa</a></li>
+          <li><a href="science.html">Khoa Học</a></li>
+          <li><a href="education.html">Giáo Dục</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Danh Nhân</a>
+        <ul class="dropdown-menu">
+          <li><a href="../figures/nguyen-trai.html">Nguyễn Trãi</a></li>
+          <li><a href="../figures/tran-hung-dao.html">Trần Hưng Đạo</a></li>
+          <li><a href="../figures/ho-chi-minh.html">Hồ Chí Minh</a></li>
+          <li><a href="../figures/hung-vuong.html">Hung Vương</a></li>
+          <li><a href="../figures/pham-van-dong.html">Phạm Văn Đồng</a></li>
+          <li><a href="../figures/ta-tung.html">Tạ Tùng</a></li>
+          <li><a href="../figures/le-quy-don.html">Lê Quý Đôn</a></li>
+          <li><a href="../figures/to-duc-thao.html">Tô Đức Thảo</a></li>
+          <li><a href="../figures/truong-vinh-ky.html">Trương Vĩnh Ký</a></li>
+          <li><a href="../figures/pham-chu-trinh.html">Phạm Chu Trinh</a></li>
+          <li><a href="../figures/nguyen-van-vinh.html">Nguyễn Văn Vĩnh</a></li>
+          <li><a href="../figures/vo-truong-toan.html">Võ Trường Toản</a></li>
+        </ul>
+      </li>
+      <li class="dropdown">
+        <a href="#">Trò Chơi & Quiz</a>
+        <ul class="dropdown-menu">
+          <li><a href="../interactive/quiz.html">Quiz Tổng Hợp</a></li>
+          <li><a href="../interactive/who-is-who.html">Ai Là Ai?</a></li>
+          <li><a href="../interactive/matching-game.html">Nối Cặp</a></li>
+          <li><a href="../interactive/timeline-game.html">Sắp Xếp Timeline</a></li>
+        </ul>
+      </li>
+      <li><a href="../student/insights.html">Góc Cảm Nhận</a></li>
+      <li><a href="../support/contact.html">Liên Hệ</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- CATEGORY HERO -->
+<div class="category-hero">
+  <h1>Lĩnh Vực Giáo Dục & Cải Cách</h1>
+  <p>Những người thay đổi cách học – cách nghĩ</p>
+</div>
+
+<!-- CATEGORY CONTENT -->
+<section class="category-content">
+  <p style="font-size: 18px; color: #555; margin-bottom: 50px; max-width: 900px;">
+    Giáo dục là chìa khóa để mở cửa tương lai. Những nhà giáo dục, nhà cải cách Việt Nam 
+    đã dành cả cuộc đời để thay đổi nền giáo dục, từ mô hình cổ điển sang hiện đại. 
+    Họ không chỉ dạy kiến thức mà còn truyền đạt tư tưởng yêu nước, đạo đức và 
+    phương pháp tư duy độc lập.
+  </p>
+
+  <h2 style="font-size: 36px; margin-bottom: 50px;">Danh Nhân Giáo Dục & Cải Cách</h2>
+
+  <div class="figures-grid">
+    <div class="figure-card" onclick="window.location.href='../figures/pham-chu-trinh.html'">
+      <div class="figure-image">🎓</div>
+      <div class="figure-info">
+        <h3>Phạm Chu Trinh</h3>
+        <p class="period">1872 – 1926</p>
+        <p>Nhà giáo dục tiến bộ, người theo đuổi cải cách yên bình và hiện đại hóa 
+        nền giáo dục Việt Nam. Lập trường Quốc Dân Giáo để nâng cao dân trí.</p>
+        <a href="../figures/pham-chu-trinh.html">Khám phá →</a>
+      </div>
+    </div>
+
+    <div class="figure-card" onclick="window.location.href='../figures/nguyen-van-vinh.html'">
+      <div class="figure-image">📖</div>
+      <div class="figure-info">
+        <h3>Nguyễn Văn Vĩnh</h3>
+        <p class="period">1882 – 1936</p>
+        <p>Nhà báo, nhà giáo dục đầu tiên khai phóng nền giáo dục dân tộc. 
+        Sáng lập báo Đông Dương Tạp Chí, mở trường dạy hiện đại.</p>
+        <a href="../figures/nguyen-van-vinh.html">Khám phá →</a>
+      </div>
+    </div>
+
+    <div class="figure-card" onclick="window.location.href='../figures/vo-truong-toan.html'">
+      <div class="figure-image">✏️</div>
+      <div class="figure-info">
+        <h3>Võ Trường Toản</h3>
+        <p class="period">1903 – 1994</p>
+        <p>Nhà giáo dục nổi tiếng, tác giả sách giáo dục. Dạy ngoại ngữ, xây dựng nền 
+        giáo dục khai phóng, dân chủ qua suốt cuộc đời.</p>
+        <a href="../figures/vo-truong-toan.html">Khám phá →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Vietnam Legacy – Dự án lịch sử học sinh</p>
+  <p>Không gian học tập – khám phá – trải nghiệm</p>
+  <div class="footer-links">
+    <a href="../overview/about.html">Về Dự Án</a>
+    <a href="../support/references.html">Tài Liệu Tham Khảo</a>
+    <a href="../support/contact.html">Liên Hệ</a>
+  </div>
+  <p>© 2024 Vietnam Legacy. All rights reserved.</p>
+</footer>
+
+<script src="../../assets/js/main.js"></script>
+</body>
+</html>
